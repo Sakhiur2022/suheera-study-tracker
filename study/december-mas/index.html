@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ডিসেম্বর মাস · পড়ার রুটিন</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<nav class="crumbs" aria-label="পথ"><ol><li><a href="../../index.html">হোম</a></li><li><a href="../index.html">পড়ার রুটিন</a></li><li aria-current="page">ডিসেম্বর মাস</li></ol></nav>
+  <header class="page-head">
+    <h1>ডিসেম্বর মাস</h1>
+    <p class="sub">৩১ দিনের এইচএসসি রিভিশন · দৈনিক ৭ ঘণ্টা · ৪ স্লট</p>
+  </header>
+  <main class="mash-main">
+    <section class="panel summary" id="summary" aria-label="সারাংশ"></section>
+    <section class="panel" aria-labelledby="nav-h">
+      <h2 id="nav-h">দিন বেছে নাও</h2>
+      <div class="nav">
+        <button type="button" class="btn" id="prev">‹ আগের দিন</button>
+        <button type="button" class="btn" id="today">আজ</button>
+        <button type="button" class="btn" id="next">পরের দিন ›</button>
+      </div>
+      <div class="strip" id="strip"></div>
+    </section>
+    <section class="panel" id="day" aria-live="polite"></section>
+    <section class="panel" aria-labelledby="sub-h">
+      <h2 id="sub-h">বিষয়ভিত্তিক অগ্রগতি</h2>
+      <ul class="subjects" id="subjects"></ul>
+    </section>
+  </main>
+  <script src="../../assets/js/core/observable.js"></script>
+  <script src="../../assets/js/core/storage.js"></script>
+  <script src="../../assets/js/core/dom.js"></script>
+  <script src="data.js"></script>
+  <script src="model.js"></script>
+  <script src="views.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
