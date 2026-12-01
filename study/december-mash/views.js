@@ -111,5 +111,5 @@
       .join("");
   }
 
-  Study.mashViews = { renderSummary, renderStrip, renderDay, renderSubjects };
+  Study.masViews = { renderSummary, renderStrip, renderDay, renderSubjects };
 })((window.Study = window.Study || {}));

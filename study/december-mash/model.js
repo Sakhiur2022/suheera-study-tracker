@@ -4,7 +4,7 @@
  * এবং localStorage-এ সংরক্ষিত হয়। টপিকের কী: "t<id>", রিভিশন/মক/চূড়ান্ত স্লটের কী: "r<দিন>-<স্লট>"।
  */
 (function (Study) {
-  const KEY = "december-mash-status-v1";
+  const KEY = "december-mas-status-v1";
   const DAY_MS = 86400000;
 
   const parseDate = (s) => {
@@ -109,5 +109,5 @@
     return model;
   }
 
-  Study.createMashModel = createModel;
+  Study.createMasModel = createModel;
 })((window.Study = window.Study || {}));

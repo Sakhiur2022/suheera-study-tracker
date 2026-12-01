@@ -1,9 +1,9 @@
 "use strict";
-/* ডিসেম্বর মাশ: মডেল, ভিউ ও ইভেন্ট জোড়া লাগায়। */
+/* ডিসেম্বর মাস: মডেল, ভিউ ও ইভেন্ট জোড়া লাগায়। */
 (function (Study) {
   const { $ } = Study.dom;
-  const V = Study.mashViews;
-  const m = Study.createMashModel(Study.mashData);
+  const V = Study.masViews;
+  const m = Study.createMasModel(Study.masData);
 
   function renderAll() {
     const active = document.activeElement;

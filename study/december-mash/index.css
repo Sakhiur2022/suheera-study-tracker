@@ -1,5 +1,5 @@
-/* ডিসেম্বর মাশ — site.css-এর ভেরিয়েবল ব্যবহার করে (গ্রিড-পেপার + নীল) */
-.mash-main { display: grid; gap: 20px; }
+/* ডিসেম্বর মাস — site.css-এর ভেরিয়েবল ব্যবহার করে (গ্রিড-পেপার + নীল) */
+.mas-main { display: grid; gap: 20px; }
 
 /* সারাংশ */
 .summary { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
