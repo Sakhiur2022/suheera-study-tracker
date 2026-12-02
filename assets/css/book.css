@@ -1,0 +1,174 @@
+/* জীববিজ্ঞান বই-পাতা: সবুজ, খেলাচ্ছলে (colorful & playful). site.css-এর পরে লোড হয়। */
+body.bio {
+  --paper: #effaf1; --surface: #ffffff; --ink: #14301f; --ink-soft: #4b6b58; --line: #cfe8d5;
+  --blue: #168a4a; --blue-soft: #daf4e2; --focus: #f59e0b;
+  --sun: #ffb21f; --sun-soft: #fff1cf; --sky: #2f9bff; --sky-soft: #dcefff;
+  --rose: #ff5d7d; --rose-soft: #ffe0e7; --violet: #7b61f2; --violet-soft: #e8e3ff; --leaf: #35c46f;
+  --font-display: "Baloo Da 2", "Hind Siliguri", "Nirmala UI", sans-serif;
+  background-image: radial-gradient(var(--line) 1.6px, transparent 1.7px);
+  background-size: 22px 22px;
+}
+@media (prefers-color-scheme: dark) {
+  body.bio {
+    --paper: #0c1a12; --surface: #142a1d; --ink: #e5f6ea; --ink-soft: #9cbfa9; --line: #25432f;
+    --blue: #55d98a; --blue-soft: #1b3b27; --sun-soft: #3b2f10; --sky-soft: #12304d; --rose-soft: #43202b; --violet-soft: #2a2552;
+  }
+}
+body.bio .page-head h1, .bio h1, .bio h2.sec-title { font-family: var(--font-display); }
+.bio .page-head h1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bio .page-head .emoji { font-size: 0.9em; }
+
+/* ---------- রাউন্ড কার্ড (হাব) ---------- */
+.mode-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.mode-card { --c: var(--leaf); --cs: var(--blue-soft);
+  display: flex; flex-direction: column; gap: 10px; height: 100%; overflow: hidden; position: relative;
+  padding: 0 0 18px; background: var(--surface); color: var(--ink); text-decoration: none;
+  border: 2.5px solid var(--ink); border-radius: 26px; box-shadow: 0 6px 0 var(--c);
+  transition: transform .15s ease, box-shadow .15s ease; }
+.mode-card:hover, .mode-card:focus-visible { transform: translateY(4px) rotate(-.4deg); box-shadow: 0 2px 0 var(--c); }
+.mode-card .thumbs { display: flex; gap: 6px; padding: 14px 14px 12px; background: var(--cs); border-bottom: 2.5px dashed var(--c); }
+.mode-card .thumbs img { flex: 1; min-width: 0; height: 92px; object-fit: contain; background: #fff; border-radius: 14px; padding: 4px; }
+.mode-card .ico { position: absolute; top: 10px; right: 12px; font-size: 1.5rem; background: var(--surface); border: 2px solid var(--ink); border-radius: 50%;
+  width: 44px; height: 44px; display: grid; place-items: center; transform: rotate(8deg); }
+.mode-card .box-title { font-family: var(--font-display); font-size: 1.55rem; padding: 4px 18px 0; line-height: 1.25; }
+.mode-card .box-desc { padding: 0 18px; color: var(--ink-soft); }
+.mode-card .box-meta { margin: auto 18px 0; background: var(--c); color: #fff; border-radius: 999px; padding: 2px 14px; font-weight: 600; }
+.c-rose { --c: var(--rose); --cs: var(--rose-soft); } .c-sky { --c: var(--sky); --cs: var(--sky-soft); }
+.c-sun { --c: var(--sun); --cs: var(--sun-soft); } .c-violet { --c: var(--violet); --cs: var(--violet-soft); }
+.c-leaf { --c: var(--leaf); --cs: var(--blue-soft); }
+.c-sun .box-meta { color: #3a2a00; }
+
+/* ---------- মোড বার ---------- */
+.modebar { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; margin: 8px auto 0; max-width: 1180px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(8px); scrollbar-width: none; }
+.modebar::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font: inherit; font-weight: 600; font-size: .95rem;
+  color: var(--ink); background: var(--surface); border: 2px solid var(--ink); text-decoration: none; cursor: pointer; }
+.chip[aria-current], .chip.on { background: var(--c, var(--blue)); color: #fff; border-color: var(--c, var(--blue)); }
+.chip:hover { transform: translateY(-1px); }
+.chip.c-sun[aria-current], .chip.c-sun.on { color: #3a2a00; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toolbar .grow { flex: 1; }
+
+/* ---------- সেকশন ও কার্ড ---------- */
+.sec { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 24px; padding: 18px 20px 20px; box-shadow: 0 5px 0 var(--c, var(--leaf)); }
+.sec-title { margin: 0 0 4px; font-size: 1.45rem; display: flex; align-items: center; gap: 10px; }
+.sec-title .num { background: var(--c, var(--leaf)); color: #fff; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; font-size: 1rem; flex: none; }
+.pill { display: inline-block; padding: 1px 10px; border-radius: 999px; font-size: .85rem; font-weight: 600; background: var(--cs, var(--blue-soft)); color: var(--ink); border: 1.5px solid var(--c, var(--leaf)); }
+.stack { display: grid; gap: 22px; }
+.cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.card { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 22px; padding: 14px 16px 16px; box-shadow: 0 4px 0 var(--c, var(--leaf)); display: flex; flex-direction: column; gap: 8px; }
+.card h3 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; }
+.card p { margin: 0; }
+.stars { color: var(--sun); letter-spacing: 2px; font-size: 1.05rem; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.muted { color: var(--ink-soft); }
+
+/* চিত্র ছোট স্ট্রিপ */
+.fig-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; margin: 6px 0; scroll-snap-type: x proximity; }
+.fig-thumb { flex: none; width: 150px; scroll-snap-align: start; margin: 0; cursor: zoom-in; text-align: center; font-size: .78rem; color: var(--ink-soft); }
+.fig-thumb img { width: 100%; height: 118px; object-fit: contain; background: #fff; border: 2px solid var(--line); border-radius: 14px; padding: 4px; }
+.fig-thumb:hover img { border-color: var(--c, var(--leaf)); }
+.fig-thumb figcaption { margin-top: 2px; line-height: 1.25; }
+
+/* ---------- রিভিশন ---------- */
+.progress { position: sticky; top: 58px; z-index: 15; background: var(--surface); border: 2.5px solid var(--ink); border-radius: 18px; padding: 8px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.progress .bar { flex: 1; min-width: 120px; height: 14px; background: var(--blue-soft); border-radius: 999px; overflow: hidden; border: 2px solid var(--ink); }
+.progress .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--leaf), var(--sun)); transition: width .25s; }
+.fact { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 10px 0; border-top: 1.5px dashed var(--line); align-items: start; }
+.fact:first-of-type { border-top: 0; }
+.fact input { width: 22px; height: 22px; margin-top: 4px; accent-color: var(--c, var(--leaf)); }
+.fact .q { font-weight: 600; }
+.fact .a { color: var(--ink); background: var(--cs, var(--blue-soft)); border-radius: 12px; padding: 4px 12px; margin-top: 4px; display: inline-block; }
+.fact.done .q { text-decoration: line-through; text-decoration-color: var(--c); opacity: .65; }
+.hide-ans .fact .a { filter: blur(7px); cursor: pointer; user-select: none; transition: filter .2s; }
+.hide-ans .fact .a.show { filter: none; }
+
+/* ---------- ব্লুপ্রিন্ট ---------- */
+.legend { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.legend div { background: var(--cs); border: 2px solid var(--c); border-radius: 16px; padding: 6px 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: .85rem; font-weight: 600; padding: 1px 10px; border-radius: 999px; background: var(--blue-soft); border: 1.5px solid var(--leaf); }
+.tag.q1 { background: var(--sky-soft); border-color: var(--sky); } .tag.q2 { background: var(--sun-soft); border-color: var(--sun); }
+.tag.q3 { background: var(--violet-soft); border-color: var(--violet); } .tag.q4 { background: var(--rose-soft); border-color: var(--rose); }
+.tag.diff { background: var(--surface); border-style: dashed; }
+.lbl { font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin-top: 4px; }
+.go { align-self: flex-start; margin-top: auto; font-weight: 700; color: var(--blue); text-decoration: none; }
+.go:hover { text-decoration: underline; }
+
+/* ---------- ধারণা / পয়েন্ট ---------- */
+.concept .one { font-size: 1.05rem; font-weight: 500; }
+.concept .why { background: var(--sun-soft); border-radius: 14px; padding: 6px 12px; }
+.concept .hook { background: var(--sky-soft); border-radius: 14px; padding: 6px 12px; }
+details.pt { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 0 4px 0 var(--c, var(--violet)); overflow: hidden; }
+details.pt > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; gap: 10px; align-items: center; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+details.pt > summary::-webkit-details-marker { display: none; }
+details.pt > summary::after { content: "＋"; margin-left: auto; color: var(--c); font-size: 1.3rem; }
+details.pt[open] > summary::after { content: "－"; }
+details.pt[open] > summary { background: var(--cs); border-bottom: 2px dashed var(--c); }
+details.pt .body { padding: 8px 18px 16px; }
+details.pt ol { margin: 6px 0 0; padding-left: 0; list-style: none; counter-reset: p; display: grid; gap: 7px; }
+details.pt ol li { counter-increment: p; display: grid; grid-template-columns: 28px 1fr; gap: 8px; }
+details.pt ol li::before { content: counter(p, bengali); background: var(--c); color: #fff; border-radius: 50%; width: 26px; height: 26px; display: grid; place-items: center; font-size: .8rem; font-weight: 700; margin-top: 2px; }
+
+/* ---------- পুরো বই ---------- */
+.reader { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; }
+.toc { position: sticky; top: 62px; max-height: calc(100vh - 80px); overflow: auto; background: var(--surface); border: 2.5px solid var(--ink); border-radius: 22px; padding: 12px; box-shadow: 0 4px 0 var(--leaf); }
+.toc input { width: 100%; font: inherit; padding: 6px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); margin-bottom: 8px; }
+.toc a { display: block; padding: 3px 8px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: .93rem; line-height: 1.35; }
+.toc a.l2 { font-weight: 700; margin-top: 6px; } .toc a.l3 { padding-left: 20px; color: var(--ink-soft); }
+.toc a:hover, .toc a.on { background: var(--blue-soft); color: var(--blue); }
+.toc[hidden], .toc a[hidden] { display: none; }
+.toc-toggle { display: none; }
+.book { background: var(--surface); border: 2.5px solid var(--ink); border-radius: 24px; padding: 8px 26px 30px; box-shadow: 0 5px 0 var(--leaf); min-width: 0; font-size: var(--bk-size, 1.04rem); line-height: 1.85; }
+.book p { margin: .55em 0; max-width: 82ch; }
+.bk-h { font-family: var(--font-display); line-height: 1.3; scroll-margin-top: 70px; }
+h1.bk-h { font-size: 2rem; } h2.bk-h { font-size: 1.6rem; margin: 1.6em 0 .3em; padding: 4px 14px; background: var(--blue-soft); border-left: 8px solid var(--leaf); border-radius: 0 16px 16px 0; }
+h3.bk-h { font-size: 1.3rem; margin: 1.3em 0 .2em; color: var(--blue); } h4.bk-h { font-size: 1.12rem; margin: 1.1em 0 .1em; } h5.bk-h { font-size: 1rem; }
+.bk-h.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0%, 60% { background: var(--sun-soft); outline: 3px solid var(--sun); } 100% { background: none; outline: 0; } }
+.book hr { border: 0; border-top: 3px dotted var(--line); margin: 1.6em 0; }
+.bk-list ul, .bk-list ol { margin: .2em 0; padding-left: 1.4em; } .bk-list li { margin: .25em 0; }
+.bk-list ul ul, .bk-list ol ul { margin-top: .15em; }
+.bk-note { margin: .9em 0; padding: 8px 16px; background: var(--sun-soft); border-left: 6px solid var(--sun); border-radius: 0 16px 16px 0; }
+.bk-math { text-align: center; margin: .8em 0; font-size: 1.1em; }
+.math { white-space: nowrap; font-family: "Hind Siliguri", "Cambria Math", serif; } .book code { background: var(--blue-soft); padding: 0 5px; border-radius: 5px; }
+.tbl-wrap { overflow-x: auto; margin: 1em 0; border: 2px solid var(--ink); border-radius: 16px; }
+.bk-table { border-collapse: collapse; width: 100%; font-size: .96rem; line-height: 1.6; }
+.bk-table th { background: var(--leaf); color: #fff; text-align: left; padding: 8px 12px; }
+.bk-table td { padding: 8px 12px; vertical-align: top; border-top: 1.5px solid var(--line); min-width: 9rem; }
+.bk-table tbody tr:nth-child(even) { background: var(--blue-soft); }
+.bk-figs { display: grid; gap: 14px; margin: 1em 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: end; }
+.bk-fig { margin: 0; text-align: center; background: #fff; border: 2.5px solid var(--leaf); border-radius: 20px; padding: 10px 10px 8px; }
+.bk-fig img { max-width: 100%; max-height: 440px; object-fit: contain; cursor: zoom-in; }
+.bk-fig figcaption { font-size: .9rem; color: #3d5a49; margin-top: 4px; font-weight: 600; }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid var(--ink); background: var(--sun); font-size: 1.2rem; cursor: pointer; }
+
+/* ---------- ছবি বড় করা ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px; background: rgba(8, 24, 14, .86); cursor: zoom-out; }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; max-width: min(96vw, 1000px); max-height: 94vh; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.lightbox img { max-width: 100%; max-height: 82vh; background: #fff; border-radius: 18px; padding: 8px; }
+.lightbox figcaption { color: #fff; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .reader { grid-template-columns: 1fr; }
+  .toc { position: static; max-height: 55vh; }
+  .toc-toggle { display: inline-flex; }
+  .book { padding: 4px 14px 24px; border-radius: 20px; }
+  .bk-table, .bk-table tbody, .bk-table tr, .bk-table td { display: block; width: 100%; }
+  .bk-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .bk-table tr { border-top: 2px solid var(--ink); padding: 4px 0; } .bk-table td { border: 0; padding: 4px 12px; min-width: 0; }
+  .bk-table td::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 700; color: var(--blue); }
+  .progress { top: 54px; }
+}
+@media (prefers-reduced-motion: reduce) { .mode-card, .progress .bar i { transition: none; } .bk-h.flash { animation: none; } }
+
+/* ছোট পর্দায় গ্রিড আইটেম যেন বাইরে ঠেলে না যায় */
+.mode-grid > li, .cards > *, .stack > *, .reader > * { min-width: 0; }
+.mode-card { min-width: 0; max-width: 100%; }
+.mode-card .box-desc, .mode-card .box-title { overflow-wrap: anywhere; white-space: normal; }
+.mode-card .thumbs img { width: 0; }
+.mode-card .box-meta { align-self: flex-start; }
+.mode-card .ico { top: 96px; right: 16px; transform: rotate(8deg); z-index: 2; }
+.mode-card .box-title { padding-right: 70px; }
