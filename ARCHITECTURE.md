@@ -61,3 +61,20 @@ Own small MVC under `study/december-mas/`: `data.js` (generated from the xlsx, d
 `main.js` (wiring). Topic keys are `t<id>` (id = row order in the xlsx Topics sheet) and revision/mock slot
 keys are `r<day>-<slot>`; regenerating `data.js` from a changed sheet can shift ids, so bump the storage key
 version if topics are added or reordered.
+
+## practice/biology-1/chapter-1 (জীববিজ্ঞান ১ম পত্র · ১ম অধ্যায়)
+
+Five study modes over one markdown chapter, each a page under `chapter-1/<mode>/` (`revision`, `blueprint`,
+`concepts`, `points`, `book`), plus a card-grid hub at `chapter-1/index.html`. Everything works from `file://`
+(no fetch), so the markdown is embedded as data.
+
+- `book-data.js` — **generated** by `tools/build_bio1_ch1.py botany_chapter_1.md`: the chapter markdown with
+  `![caption](fig:<name>)` lines injected under the right headings, plus `figs` (name → Bangla caption). Do not hand-edit.
+- `study-data.js` — hand-written data for revision facts, blueprint rows, concepts and points. Figures are referenced
+  by a fragment of the file name (e.g. `fig_1_07`); a cross-link keyword (`find`) jumps to the first book heading containing it.
+- `page.js` — one renderer per mode + lightbox. Bengali matching goes through `normalize("NFD")` because the same letter
+  can be encoded two ways.
+- `assets/js/core/markdown-full.js` — full markdown (tables, nested lists, figures, `$..$` LaTeX-lite). The older
+  `markdown.js` stays for the other pages.
+- `assets/css/book.css` — green playful theme, scoped by `body.bio`, loaded after `site.css`. Figures: `assets/img/bio1-ch1/`.
+- Storage keys (do not rename): `bio1-ch1-revision-v1`, `bio1-ch1-fontsize`.
