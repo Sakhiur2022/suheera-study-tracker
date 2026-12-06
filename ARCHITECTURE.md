@@ -78,3 +78,21 @@ Five study modes over one markdown chapter, each a page under `chapter-1/<mode>/
   `markdown.js` stays for the other pages.
 - `assets/css/book.css` — green playful theme, scoped by `body.bio`, loaded after `site.css`. Figures: `assets/img/bio1-ch1/`.
 - Storage keys (do not rename): `bio1-ch1-revision-v1`, `bio1-ch1-fontsize`.
+
+## practice/physics-1/chapter-3 (পদার্থবিজ্ঞান ১ম পত্র · ৩য় অধ্যায়: গতিবিদ্যা)
+
+Same five study modes as biology (`revision`, `blueprint`, `concepts`, `points`, `book`) plus a sixth page, `lab/`
+(প্রক্ষেপণ ল্যাব), under a card-grid hub at `chapter-3/index.html`. Works from `file://`.
+
+- `book-data.js` — **generated** by `python3 tools/build_phy1_ch3.py physics_1st_paper_chapter_3_dynamics.md`
+  (the markdown already carries `![caption](figures/<name>.png)`; the script rewrites them to `fig:<name>`, splits figures out of list items and
+  checks every file in `assets/img/phy1-ch3/` is used). Do not hand-edit.
+- `study-data.js` — hand-written revision / blueprint / concepts / points (namespace `Study.phy1ch3`).
+- `page.js` — copy of the biology renderer pointed at `phy1-ch3` (adds the `lab` entry to the mode bar).
+- `assets/js/core/tex-lite.js` + `assets/css/tex.css` — LaTeX-lite (`\frac \sqrt \vec \hat \int \lim`, stacked sub/superscripts, `\tag`).
+  `markdown-full.js` uses it only when it is loaded, so the biology pages are unchanged.
+- `assets/css/phy.css` — blue/violet palette over `book.css` (`<body class="bio phy">`); `assets/css/lab.css` — lab widgets.
+- `lab/lab-core.js` — `phys(p)` (pure projectile maths, any launch height) and the canvas `Stage`; `lab/lab.js` — five tabs:
+  পাঠ (5 guided steps), সিমুলেটর (sliders, vectors, graphs, ghost 90°−θ shot), চ্যালেঞ্জ (target game, 5 levels),
+  সমাধান (auto step-by-step solver with chapter presets), অনুশীলন (8 problems with hints, checking, “show in simulator”).
+- Storage key (do not rename): `phy1-ch3-lab-v1` (solved problems, best stars), plus `phy1-ch3-revision-v1`, `phy1-ch3-fontsize`.

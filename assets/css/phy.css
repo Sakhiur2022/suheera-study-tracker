@@ -1,0 +1,8 @@
+/* পদার্থবিজ্ঞান: book.css-এর খেলাচ্ছলে থিম, নীল-বেগুনি রঙে। <body class="bio phy"> */
+body.bio.phy {
+  --paper: #eef3ff; --surface: #ffffff; --ink: #172046; --ink-soft: #55608a; --line: #cfd9fb;
+  --blue: #3b5bdb; --blue-soft: #dfe6ff; --leaf: #12b886; --focus: #f59e0b;
+}
+@media (prefers-color-scheme: dark) {
+  body.bio.phy { --paper: #0d1226; --surface: #161d3b; --ink: #e8ecff; --ink-soft: #a5b0e0; --line: #28325f; --blue: #8da2ff; --blue-soft: #1f2a5c; }
+}

@@ -11,6 +11,7 @@
   // --- LaTeX-lite: just the handful of commands the book uses --------------
   const SYM = { rightarrow: "→", times: "×", mu: "μ", AA: "Å", beta: "β", alpha: "α", equiv: "≡", "%": "%", ",": "\u2009", " ": " ", "-": "-" };
   function math(src) {
+    if (Study.tex) return Study.tex.render(src); // physics pages load tex-lite.js
     let s = src;
     for (let i = 0; i < 3; i++) s = s.replace(/\\text\{([^{}]*)\}/g, "$1");
     s = s.replace(/\\xrightarrow\{([^{}]*)\}/g, "→\u2060<sup>$1</sup>");
@@ -33,7 +34,8 @@
 
   function render(text, opts) {
     const figUrl = (opts && opts.figUrl) || ((n) => n);
-    const lines = String(text).split("\n");
+    let lines = String(text).split("\n");
+    if (Study.tex) lines = lines.map((l) => (/^\s+\$\$/.test(l) ? l.trim() : l)); // physics: display math nested in lists
     const out = [], toc = [];
     let i = 0, hid = 0;
 
