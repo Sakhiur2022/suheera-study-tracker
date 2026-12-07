@@ -10,8 +10,8 @@
 
   // --- LaTeX-lite: just the handful of commands the book uses --------------
   const SYM = { rightarrow: "→", times: "×", mu: "μ", AA: "Å", beta: "β", alpha: "α", equiv: "≡", "%": "%", ",": "\u2009", " ": " ", "-": "-" };
-  function math(src) {
-    if (Study.tex) return Study.tex.render(src); // physics pages load tex-lite.js
+  function math(src, display) {
+    if (Study.tex) return Study.tex.render(src, display); // physics pages load KaTeX (assets/vendor/katex)
     let s = src;
     for (let i = 0; i < 3; i++) s = s.replace(/\\text\{([^{}]*)\}/g, "$1");
     s = s.replace(/\\xrightarrow\{([^{}]*)\}/g, "→\u2060<sup>$1</sup>");
@@ -94,7 +94,7 @@
       else if (/^\$\$/.test(l)) {
         let body = l.replace(/^\$\$/, "");
         if (!/\$\$\s*$/.test(body)) { i++; while (i < lines.length && !/\$\$/.test(lines[i])) body += " " + lines[i++]; body += " " + (lines[i] || ""); }
-        out.push(`<div class="bk-math">${math(body.replace(/\$\$\s*$/, ""))}</div>`); i++;
+        out.push(`<div class="bk-math">${math(body.replace(/\$\$\s*$/, ""), true)}</div>`); i++;
       } else if (/^>/.test(l)) {
         const q = [];
         while (i < lines.length && /^>/.test(lines[i])) q.push(lines[i++].replace(/^>\s?/, ""));
