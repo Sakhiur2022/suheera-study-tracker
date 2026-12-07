@@ -10,7 +10,7 @@
     { k: "concepts", e: "💡", t: "মূল ধারণা", c: "sun" },
     { k: "points", e: "📌", t: "মূল বিষয় (পয়েন্টে)", c: "violet" },
     { k: "book", e: "📖", t: "পুরো বই", c: "leaf" },
-    { k: "lab", e: "🎯", t: "প্রক্ষেপণ ল্যাব", c: "rose" },
+    { k: "lab", e: "🎯", t: "ল্যাবসমূহ", c: "rose" },
   ];
   const figKey = (frag) => Object.keys(B.figs).find((k) => k.includes(frag)) || frag;
   const figUrl = (k) => ROOT + k + ".png";
@@ -21,8 +21,9 @@
   const N = (t) => String(t).normalize("NFD").replace(/[\u200c\u200d]/g, "").toLowerCase(); // বাংলা বর্ণের সমতুল্য এনকোডিং মেলাতে
 
   function modebar(cur) {
-    $("modebar").innerHTML = `<a class="chip" href="../index.html">🏠 হোম</a>` + MODES.map((m) =>
-      `<a class="chip c-${m.c}" href="../${m.k}/index.html"${m.k === cur ? ' aria-current="page"' : ""}>${m.e} ${m.t}</a>`).join("");
+    const BASE = document.body.dataset.base || "../";
+    $("modebar").innerHTML = `<a class="chip" href="${BASE}index.html">🏠 হোম</a>` + MODES.map((m) =>
+      `<a class="chip c-${m.c}" href="${BASE}${m.k}/index.html"${m.k === cur ? ' aria-current="page"' : ""}>${m.e} ${m.t}</a>`).join("");
     const on = $("modebar").querySelector("[aria-current]"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
   }
 
