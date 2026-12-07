@@ -89,10 +89,18 @@ Same five study modes as biology (`revision`, `blueprint`, `concepts`, `points`,
   checks every file in `assets/img/phy1-ch3/` is used). Do not hand-edit.
 - `study-data.js` — hand-written revision / blueprint / concepts / points (namespace `Study.phy1ch3`).
 - `page.js` — copy of the biology renderer pointed at `phy1-ch3` (adds the `lab` entry to the mode bar).
-- `assets/js/core/tex-lite.js` + `assets/css/tex.css` — LaTeX-lite (`\frac \sqrt \vec \hat \int \lim`, stacked sub/superscripts, `\tag`).
+- `assets/vendor/katex/` (KaTeX 0.16, woff2 fonts only, works offline) + `assets/js/core/tex.js` (adapter `Study.tex.render(src, display)`) + `assets/css/tex.css`.
   `markdown-full.js` uses it only when it is loaded, so the biology pages are unchanged.
 - `assets/css/phy.css` — blue/violet palette over `book.css` (`<body class="bio phy">`); `assets/css/lab.css` — lab widgets.
-- `lab/lab-core.js` — `phys(p)` (pure projectile maths, any launch height) and the canvas `Stage`; `lab/lab.js` — five tabs:
+- `lab/index.html` — **Lab Hub**: one big card per lab with a flat-vector SVG scene (3 ready, 4 greyed “শীঘ্রই” cards: graphs,
+  equations of motion, relative motion, free fall). A new lab = new folder `lab/<name>/` (index.html + `<name>.js`, set `data-base="../../"` on `<body>`
+  so the mode bar links resolve) + one card in the hub.
+- `lab/lab-core.js` — shared: `phys(p)` (projectile maths, any launch height), canvas `Stage`, and `ui` helpers
+  (`slider`, `tog`, `bind`, `cv` HiDPI canvas, `arrow`, `practice(root, items, storageKey)` for hint/check problem lists).
+- `lab/circular/` — tabs পাঠ (5 guided steps) · খেলো (3 real-life scenes: merry-go-round, stone on a string, car on a bend) ·
+  গেম (“cut the string” tangent game, “car on a bend” friction-limit game) · অনুশীলন. `lab/calculus/` — পাঠ (6 steps: car + s–t graph,
+  slope = v, secant→tangent, v–t, area = s, free presets) · গ্রাফ-জুটি (match s→v→a graphs) · অনুশীলন. Tabs via `ui.tabs`.
+- `lab/projectile/lab.js` — five tabs:
   পাঠ (5 guided steps), সিমুলেটর (sliders, vectors, graphs, ghost 90°−θ shot), চ্যালেঞ্জ (target game, 5 levels),
   সমাধান (auto step-by-step solver with chapter presets), অনুশীলন (8 problems with hints, checking, “show in simulator”).
-- Storage key (do not rename): `phy1-ch3-lab-v1` (solved problems, best stars), plus `phy1-ch3-revision-v1`, `phy1-ch3-fontsize`.
+- Storage keys (do not rename): `phy1-ch3-lab-v1` (projectile: solved problems, best stars), `phy1-ch3-circ-v1/v2`, `phy1-ch3-calc-v1/v2`, plus `phy1-ch3-revision-v1`, `phy1-ch3-fontsize`.
