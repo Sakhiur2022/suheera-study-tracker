@@ -1,14 +1,11 @@
-/* LaTeX-lite (tex-lite.js) typesetting */
-.math i, .bk-math i { font-family: "Times New Roman", "Noto Serif", serif; font-style: italic; }
-.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.2; }
-.fr .nu { border-bottom: 1.5px solid currentColor; padding: 0 .2em .06em; }
-.fr .de { padding: .06em .2em 0; }
-.sq { white-space: nowrap; } .sq .rad { border-top: 1.5px solid currentColor; padding: .04em .12em 0; margin-left: 1px; }
-.ss { display: inline-flex; flex-direction: column; vertical-align: middle; line-height: 1; font-size: .72em; margin-left: 1px; }
-.ss sup, .ss sub { font-size: 1em; vertical-align: baseline; }
-.ac { position: relative; display: inline-block; } .ac::before { content: attr(data-a); position: absolute; left: 0; right: 0; top: -.72em; text-align: center; font-size: .72em; line-height: 1; }
-.ac.bar { border-top: 1.2px solid currentColor; } .ac.bar::before { content: none; }
-.op { margin: 0 .22em; } sup .op, sub .op { margin: 0 .05em; }
-.fn { margin: 0 .12em; } .eqno { margin-left: 2em; color: var(--ink-soft, #667); font-size: .88em; }
-.bk-math { overflow-x: auto; }
-.math { white-space: normal; } .book .bk-list, .book p { overflow-wrap: anywhere; }
+/* KaTeX: বইয়ের লেখার সাথে মানানসই আকার */
+.math .katex { font-size: 1.12em; white-space: normal; }
+.math { white-space: normal; }
+.bk-math { overflow-x: auto; overflow-y: hidden; padding: 4px 2px; }
+.bk-math .katex-display { margin: .3em 0; } .bk-math .katex { font-size: 1.25em; }
+.katex-display > .katex { white-space: normal; } .katex .tag { color: var(--ink-soft, #667); }
+.tex-err { color: #b91c1c; font-family: monospace; font-size: .9em; }
+.lpanel .live .katex, .step .katex { font-size: 1.1em; }
+.katex .brahmic_fallback { font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; font-style: normal; font-size: .92em; }
+.katex .tag, .katex .tag * { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; font-weight: 400 !important; margin: 0; }
+.katex .tag { color: var(--ink-soft, #667) !important; }
