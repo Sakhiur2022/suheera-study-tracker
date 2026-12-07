@@ -131,5 +131,45 @@
     c.fillStyle = COL.sun; c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.arc(X(Math.min(t, A.T)), Y(f(Math.min(t, A.T))), 6, 0, 7); c.fill(); c.stroke();
   }
 
-  S.phyLab = { phys, Stage, drawGraph, bd, f2, D2R, COL };
+  /* ছোট UI সহায়ক (নতুন ল্যাবগুলো ব্যবহার করে) */
+  const md = () => S.mdBook, $ = (id) => document.getElementById(id);
+  const MB = (s) => String(s).split("<br>").map((q) => md().inline(q.split(/(\$[^$\n]+\$)/).map((x, i) => (i % 2 ? x : bd(x))).join(""))).join("<br>");
+  const ui = { $, MB, val: (id) => +$(id).value,
+    slider: (id, label, min, max, step, v, unit) => `<label class="sl"><span>${MB(label)} <b id="${id}-v">${bd(v)}</b> ${unit}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`,
+    tog: (id, label, on) => `<label class="tg"><input type="checkbox" id="${id}"${on ? " checked" : ""}> ${MB(label)}</label>`,
+    bind(ids, fn) { ids.forEach((id) => $(id).addEventListener("input", () => { const o = $(id + "-v"); if (o) o.textContent = bd($(id).value); fn(); })); },
+    num: (e) => parseFloat(String(e).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d)).replace(",", ".")),
+    /* HiDPI ক্যানভাস: [ctx, W, H] */
+    cv(c, H) { const d = window.devicePixelRatio || 1, W = c.clientWidth; if (W < 50) return null; c.width = W * d; c.height = H * d; c.style.height = H + "px"; const x = c.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); return [x, W, H]; },
+    arrow(x, x0, y0, x1, y1, col, w = 3) { const a = Math.atan2(y1 - y0, x1 - x0); if (Math.hypot(x1 - x0, y1 - y0) < 4) return; x.strokeStyle = x.fillStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x0, y0); x.lineTo(x1, y1); x.stroke(); x.beginPath(); x.moveTo(x1, y1); x.lineTo(x1 - 10 * Math.cos(a - 0.4), y1 - 10 * Math.sin(a - 0.4)); x.lineTo(x1 - 10 * Math.cos(a + 0.4), y1 - 10 * Math.sin(a + 0.4)); x.closePath(); x.fill(); },
+    ink: () => (getComputedStyle(document.body).getPropertyValue("--ink") || "#172046").trim() };
+
+  /* সব ল্যাবের অনুশীলন: items = [{q, ans, u, h:[হিন্ট], s:[ধাপ]}]; অগ্রগতি key-তে সংরক্ষিত */
+  ui.practice = function (root, items, key) {
+    const save = S.storage.readJSON(key, {}), { MB } = ui;
+    const upd = () => { const n = Object.values(save).filter(Boolean).length; $(key + "-c").textContent = `${bd(n)} / ${bd(items.length)} ঠিক`; $(key + "-b").style.width = (100 * n) / items.length + "%"; };
+    root.innerHTML = `<div class="progress c-rose"><strong id="${key}-c"></strong><div class="bar"><i id="${key}-b"></i></div></div><div class="stack">${items.map((p, i) => `<section class="sec c-${["sky", "rose", "sun", "violet", "leaf"][i % 5]} prob${save[i] ? " done" : ""}" data-i="${i}"><h2 class="sec-title"><span class="num">${bd(i + 1)}</span> সমস্যা</h2><p>${MB(p.q)}</p>
+      <div class="row"><input class="ans" type="text" inputmode="decimal" placeholder="উত্তর" aria-label="উত্তর"> <b>${p.u}</b><button class="chip c-leaf on" data-a="chk">✅ যাচাই</button><button class="chip c-sun" data-a="hint">💡 হিন্ট</button><button class="chip c-sky" data-a="sol">📖 সমাধান</button></div><div class="fb" aria-live="polite"></div></section>`).join("")}</div>`;
+    root.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; const sec = b.closest(".prob"), i = +sec.dataset.i, p = items[i], fb = sec.querySelector(".fb");
+      if (b.dataset.a === "chk") { const v = ui.num(sec.querySelector(".ans").value);
+        if (isNaN(v)) fb.textContent = "একটা সংখ্যা লেখো।"; else if (Math.abs(v - p.ans) <= Math.max(0.02 * Math.abs(p.ans), 0.05)) { save[i] = true; S.storage.writeJSON(key, save); sec.classList.add("done"); fb.textContent = `🎉 ঠিক! উত্তর ≈ ${bd(f2(p.ans))} ${p.u}`; upd(); } else fb.textContent = `🤔 মেলেনি${v > p.ans ? " — একটু বেশি" : " — একটু কম"}। হিন্ট নেবে?`; }
+      if (b.dataset.a === "hint") { const k = Math.min(+sec.dataset.k || 0, p.h.length - 1); sec.dataset.k = k + 1; fb.innerHTML = "💡 " + MB(p.h[k]); }
+      if (b.dataset.a === "sol") fb.innerHTML = `<div class="steps">${p.s.map((l) => `<p>${MB(l)}</p>`).join("")}<p><b>উত্তর: ${bd(f2(p.ans))} ${p.u}</b></p></div>`; });
+    upd();
+  };
+
+  /* ট্যাব-ব্যবস্থা: TABS = [[key, emoji, নাম, রং]], BUILD = {key: (section) => api}; #hash দিয়ে চলে */
+  ui.tabs = function (app, TABS, BUILD) {
+    const made = {};
+    app.insertAdjacentHTML("beforebegin", `<nav class="labtabs" id="labtabs" aria-label="ল্যাবের অংশ">${TABS.map(([k, e, t, c]) => `<button class="chip c-${c}" data-t="${k}">${e} ${t}</button>`).join("")}</nav>`);
+    app.innerHTML = TABS.map(([k]) => `<section id="tab-${k}" hidden></section>`).join("");
+    const go = (k) => { if (!BUILD[k]) k = TABS[0][0]; if (!made[k]) made[k] = BUILD[k]($("tab-" + k)) || {};
+      TABS.forEach(([t]) => { $("tab-" + t).hidden = t !== k; }); document.querySelectorAll("#labtabs .chip").forEach((b) => b.classList.toggle("on", b.dataset.t === k));
+      TABS.forEach(([t]) => made[t] && made[t].pause && t !== k && made[t].pause()); history.replaceState(null, "", "#" + k); scrollTo({ top: 0 }); };
+    $("labtabs").onclick = (e) => { const t = e.target.dataset.t; if (t) go(t); };
+    addEventListener("hashchange", () => go(location.hash.slice(1)));
+    go(location.hash.slice(1));
+    return go;
+  };
+  S.phyLab = { phys, Stage, drawGraph, bd, f2, D2R, COL, ui };
 })((window.Study = window.Study || {}));
