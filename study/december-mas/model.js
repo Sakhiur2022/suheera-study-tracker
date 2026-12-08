@@ -4,7 +4,8 @@
  * এবং localStorage-এ সংরক্ষিত হয়। টপিকের কী: "t<id>", রিভিশন/মক/চূড়ান্ত স্লটের কী: "r<দিন>-<স্লট>"।
  */
 (function (Study) {
-  const KEY = "december-mas-status-v2";
+  const KEY = "december-mas-status-v3";
+  const OLD_KEY = "december-mas-status-v2"; // আগের ৩১ দিনের রুটিন; শুধু ✔ নেওয়া হয়, শুরুর তারিখ নয়
   const DAY_MS = 86400000;
 
   const parseDate = (s) => {
@@ -24,12 +25,26 @@
     return keys;
   }
 
-  function createModel(data) {
-    const saved = Study.storage.readJSON(KEY, {});
+
+  // কোন পত্র দেখাবে। "2nd" = শুধু ২য় পত্র (+ ICT-র মতো পত্রহীন বিষয়), plan.js রুটিন বানায়। ১ম পত্রের ডেটা data.js-এ থাকে, শুধু লুকানো।
+  // null = মূল ৩১ দিনের পূর্ণ রুটিন।
+  const PAPER_VIEW = "2nd";
+  // ২য় পত্র মোডে রুটিন শুরু PLAN.start-এ, শেষ পরীক্ষার আগের দিন (PLAN.exam)
+  const PLAN = { start: "2026-12-08", exam: "2027-01-04" };
+
+  function createModel(fullData) {
+    const data = PAPER_VIEW ? Study.masPlan.build(fullData, PLAN) : fullData;
+    let saved = Study.storage.readJSON(KEY, null);
+    if (!saved) saved = { done: (Study.storage.readJSON(OLD_KEY, {}) || {}).done };
     const start = validDate(saved.start) ? saved.start : data.start;
     const done = saved.done && typeof saved.done === "object" ? saved.done : {};
     const lastDay = data.days.length;
-    const clamp = (n) => Math.min(lastDay, Math.max(1, n));
+    const visible = data.days.filter((d) => d.slots.length).map((d) => d.n);
+    // সবচেয়ে কাছের দৃশ্যমান দিন (লুকানো দিনে পড়লে পরের দৃশ্যমান দিন, না থাকলে আগেরটা)
+    const clamp = (n) => {
+      const c = Math.min(lastDay, Math.max(1, n));
+      return visible.find((v) => v >= c) || visible[visible.length - 1] || c;
+    };
 
     const keyCache = new Map();
     const keysOf = (slot) => {
@@ -50,7 +65,17 @@
       data,
       keysOf,
       lastDay,
+      exam: PAPER_VIEW ? PLAN.exam : null,
+      // পরীক্ষার আর কত দিন বাকি (আজ = ০ হলে পরীক্ষা আজ)
+      daysToExam() {
+        return PAPER_VIEW ? Math.round((parseDate(PLAN.exam) - localToday()) / DAY_MS) : null;
+      },
       clamp,
+      visible,
+      step(day, dir) {
+        const i = visible.indexOf(day);
+        return visible[Math.min(visible.length - 1, Math.max(0, i + dir))];
+      },
       // আজ শুরুর তারিখ থেকে কত নম্বর দিন (১ = প্রথম দিন; ১-এর কম = শুরু হয়নি; লাস্ট দিনের বেশি = শেষ)
       todayIndex() {
         return Math.round((localToday() - parseDate(store.get().start)) / DAY_MS) + 1;
@@ -79,6 +104,9 @@
         const rev = [];
         for (const d of data.days) for (const s of d.slots) if (s.rid) rev.push(s.rid);
         rows.push(Object.assign({ name: "রিভিশন, মক ও চূড়ান্ত (স্লট)" }, tally(rev)));
+        const spaced = [];
+        for (const d of data.days) for (const s of d.slots) if (s.review) for (const r of s.review) spaced.push(r.k);
+        if (spaced.length) rows.push(Object.assign({ name: "স্পেসড রিভিশন (১, ৩, ৭ দিন পর)" }, tally(spaced)));
         return rows;
       },
       setStart(value) {
