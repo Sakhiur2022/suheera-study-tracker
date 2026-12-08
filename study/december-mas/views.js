@@ -22,6 +22,14 @@
 
   const bar = (p) => `<div class="bar" aria-hidden="true"><i style="width:${pct(p)}%"></i></div>`;
 
+  function examLine(m) {
+    const n = m.daysToExam();
+    if (n === null) return "";
+    const date = fmtDate(new Date(Date.UTC(...m.exam.split("-").map((x, i) => (i === 1 ? x - 1 : +x)))), { day: "numeric", month: "long" });
+    const txt = n > 0 ? `পরীক্ষা ${date} — আর ${bn(n)} দিন` : n === 0 ? `পরীক্ষা আজ (${date})` : `পরীক্ষা হয়ে গেছে (${date})`;
+    return `<p class="sum-count">${txt}</p>`;
+  }
+
   function renderSummary(m) {
     const s = m.store.get();
     const o = m.overall();
@@ -34,6 +42,7 @@
       `<div class="sum-ring">${ring(o, 104)}</div>` +
       `<div class="sum-info"><p class="sum-when">${when}</p>` +
       `<p class="sum-count">${bn(o.done)} / ${bn(o.total)} টপিক সম্পন্ন</p>` +
+      examLine(m) +
       `<label class="start"><span>শুরুর তারিখ</span><input type="date" id="start" value="${esc(s.start)}"></label></div>`;
   }
 
@@ -42,6 +51,7 @@
     const t = m.todayIndex();
     let html = "";
     m.data.days.forEach((d) => {
+      if (!d.slots.length) return;
       const p = m.dayProgress(d.n);
       const cls = ["chip", TYPE_CLASS[d.type] || "", d.n === s.day ? "sel" : "", d.n === t ? "now" : "", p.total && p.done === p.total ? "full" : ""];
       html +=
@@ -50,9 +60,38 @@
         `<b>${bn(d.n)}</b><small>${fmtDate(m.dateOf(d.n), { day: "numeric", month: "short" })}</small></button>`;
     });
     $("strip").innerHTML = html;
-    $("prev").disabled = s.day <= 1;
-    $("next").disabled = s.day >= m.lastDay;
+    $("prev").disabled = s.day <= m.visible[0];
+    $("next").disabled = s.day >= m.visible[m.visible.length - 1];
     $("today").disabled = m.clamp(t) === s.day && t >= 1 && t <= m.lastDay;
+  }
+
+  const POM_NAME = { R: "স্পেসড রিভিশন", L: "শেখা", A: "Active recall", P: "প্র্যাকটিস", E: "ভুল বিশ্লেষণ", M: "মক", W: "দুর্বল অংশ", Q: "হালকা রিভিশন" };
+
+  function reviewHtml(slot, done) {
+    if (!slot.review || !slot.review.length) return "";
+    const items = slot.review
+      .map(
+        (r) =>
+          `<li><label class="topic"><input type="checkbox" data-key="${r.k}"${done[r.k] ? " checked" : ""}>` +
+          `<span><em class="gap g${r.gap}">${bn(r.gap)} দিন পর</em> ${esc(r.label)}</span></label></li>`
+      )
+      .join("");
+    return `<div class="review"><h5>স্পেসড রিভিশন — বই না দেখে মনে করো</h5><ul class="topics">${items}</ul></div>`;
+  }
+
+  function pomHtml(slot) {
+    if (!slot.pom || !slot.pom.length) return "";
+    const runs = [];
+    for (const [c] of slot.pom) {
+      const last = runs[runs.length - 1];
+      if (last && last[0] === c) last[1]++;
+      else runs.push([c, 1]);
+    }
+    const sum = runs.map(([c, n]) => `${POM_NAME[c]} ${bn(n)}`).join(" · ");
+    return (
+      `<div class="tips"><p class="tips-sum">🍅 ${bn(slot.pom.length)} পোমোডোরো (২৫ মি. + ৫ মি. বিরতি) · ${sum}</p>` +
+      `<ol>${slot.pom.map(([c, t]) => `<li><b>${POM_NAME[c]}</b> — ${esc(t)}</li>`).join("")}</ol></div>`
+    );
   }
 
   function slotHtml(m, slot, done) {
@@ -83,7 +122,7 @@
       `<span class="slot-time">${bnStr(slot.time)} · ${bn(slot.hours)} ঘণ্টা</span>` +
       `<h3>${esc(slot.subject)}</h3>` +
       `<span class="slot-cnt">${slot.rid ? (full ? "✔" : "") : `${bn(p.done)}/${bn(p.total)}`}</span>${all}</header>` +
-      bar(p) + body + `</section>`
+      bar(p) + reviewHtml(slot, done) + pomHtml(slot) + body + `</section>`
     );
   }
 
