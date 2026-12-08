@@ -76,6 +76,17 @@
 .sub-row span:last-child { color: var(--ink-soft); font-size: 0.95rem; }
 .subjects .bar { height: 10px; margin: 0; }
 
+/* স্পেসড রিভিশন ও পোমোডোরো টিপস */
+.review { margin: 8px 0 10px; padding: 8px 10px; background: var(--surface); border: 1px dashed var(--blue); border-radius: 4px; }
+.review h5 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 600; color: var(--blue); }
+.gap { font-style: normal; font-size: 0.78rem; font-weight: 700; color: var(--blue); border: 1px solid var(--blue); border-radius: 3px; padding: 0 5px; margin-right: 4px; white-space: nowrap; }
+.gap.g3 { background: var(--blue-soft); }
+.gap.g7 { background: var(--blue); color: var(--surface); }
+.tips { margin: 6px 0 10px; font-size: 0.92rem; color: var(--ink-soft); }
+.tips-sum { margin: 0 0 2px; font-weight: 600; color: var(--ink); }
+.tips ol { margin: 0; padding-left: 1.3em; }
+.tips li { margin: 1px 0; }
+
 @media (max-width: 720px) {
   .summary { gap: 14px; }
   .sum-when { font-size: 1.15rem; }
