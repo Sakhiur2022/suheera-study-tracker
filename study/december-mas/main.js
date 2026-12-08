@@ -30,8 +30,8 @@
     if (!b) return;
     const cur = m.store.get().day;
     if (b.dataset.day) m.setDay(Number(b.dataset.day));
-    else if (b.id === "prev") m.setDay(cur - 1);
-    else if (b.id === "next") m.setDay(cur + 1);
+    else if (b.id === "prev") m.setDay(m.step(cur, -1));
+    else if (b.id === "next") m.setDay(m.step(cur, 1));
     else if (b.id === "today") m.setDay(m.todayIndex());
     else if (b.dataset.all) {
       const slot = m.data.days[cur - 1].slots.find((s) => s.s === Number(b.dataset.all));
