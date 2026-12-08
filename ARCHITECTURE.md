@@ -104,3 +104,17 @@ Same five study modes as biology (`revision`, `blueprint`, `concepts`, `points`,
   পাঠ (5 guided steps), সিমুলেটর (sliders, vectors, graphs, ghost 90°−θ shot), চ্যালেঞ্জ (target game, 5 levels),
   সমাধান (auto step-by-step solver with chapter presets), অনুশীলন (8 problems with hints, checking, “show in simulator”).
 - Storage keys (do not rename): `phy1-ch3-lab-v1` (projectile: solved problems, best stars), `phy1-ch3-circ-v1/v2`, `phy1-ch3-calc-v1/v2`, plus `phy1-ch3-revision-v1`, `phy1-ch3-fontsize`.
+
+### december-mas: ২য় পত্র মোড (পরীক্ষা ২০২৭-০১-০৪)
+
+`model.js`-এর `PAPER_VIEW = "2nd"` হলে `plan.js` (`Study.masPlan.build(data, PLAN)`) মূল `data.js` না ছুঁয়ে ১ম পত্র বাদ দিয়ে (ICT-র মতো পত্রহীন বিষয় থাকে)
+`PLAN.start` (২০২৬-১২-০৮) থেকে পরীক্ষার আগের দিন (২০২৭-০১-০৩) পর্যন্ত রুটিন নতুন করে সাজায়। `PAPER_VIEW = null` করলে আগের পূর্ণ ৩১ দিনের রুটিন ফেরে।
+
+- Interleaving: শিখন পর্বে প্রতিদিন ৪টি আলাদা বিষয়; প্র্যাকটিস পর্বে ৭ বিষয় ঘুরিয়ে।
+- Spaced repetition: প্রতিটি স্লট ১, ৩, ৭ দিন পর স্লট ১-এর প্রথম পোমোডোরোয় (`slot.review`, কী `v<দিন>-<ক্রম>`)।
+- Active recall: প্রতি স্লটের শেষ পোমোডোরো; পরে প্র্যাকটিস পর্ব ও মক।
+- Pomodoro: `slot.pom` = `[[কোড, লেখা], ...]` (২ ঘণ্টা = ৪, ১.৫ ঘণ্টা = ৩); `views.js` `pomHtml` দেখায়।
+- ভারী শুরু, হালকা শেষ: শিখন (প্রতিদিন ৭ ঘণ্টা) → প্র্যাকটিস → মক → ৫.৫ → ৩.৫ → ২.৫ → ১.৫ ঘণ্টা।
+
+টপিকের `t<id>` অপরিবর্তিত, তাই ✔ বজায় থাকে। স্টোরেজ কী `december-mas-status-v3` (প্রথমবার `v2` থেকে শুধু ✔ নেয়, শুরুর তারিখ নয়)।
+`review` ও `pom` ডেটা-অনুযায়ী নতুন; স্পেসড রিভিশনের ✔ দিন/স্লট ক্রম বদলালে হারাতে পারে।
